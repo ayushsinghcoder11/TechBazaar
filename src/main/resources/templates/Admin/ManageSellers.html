@@ -1,0 +1,71 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+<body>
+	<main>
+	<style>
+	#theme-color
+ 	{
+ 	background-color:#0b8dc9;
+ 	}
+	</style>
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="card shadow">
+					<div class="card-header" id="theme-color">
+						<h4 class="text-center m-0 text-light">Manage Sellers</h4>
+					</div>
+					<div class="card-body">
+						<div class="table-responsive">
+							<table class="table table-bordered">
+								<thead>
+									<tr>
+                                        <th>Sr No.</th>
+                                        <th>Profile Pic</th>
+                                        <th>Name</th>
+                                        <th>Gender</th>
+                                        <th>Contact No</th>
+                                        <th>Email</th>
+                                        <th>Address</th>
+                                        <th>Adhaar card</th>
+                                        <th>gst No.</th>
+                                        <th>Pan card</th>
+                                        <th>Reg Date</th>
+                                        <th>User Status</th>
+                                       
+									</tr>
+								</thead>
+								<tbody>
+								<tr th:each="seller,srno:${sellers}">
+								<td th:text="${srno.index+1}"></td>
+								<td class="text-center">
+								<img alt="image not found" th:src="@{${seller.profilePic!=NULL} ? '/profilePic/'+${seller.profilePic}:'../assets/img/user_img.jpg'}" height="50px; width:50px" class="profile-img" style="cursor:pointer">
+								</td>
+								<td th:text="${seller.name}"></td>
+								<td th:text="${seller.gender}"></td>
+								<td th:text="${seller.contactNo}"></td>
+								<td th:text="${seller.email}"></td>
+								<td th:text="${seller.address}"></td>
+								<td th:text="${seller.aadharNo}"></td>
+								<td th:text="${seller.gstNo}"></td>
+								<td th:text="${seller.panCard}"></td>
+								<td th:text="${#temporals.format(seller.regDate, 'dd-MM-yyyy hh:mm a')}"></td>
+								<td>
+								<a th:href="@{'UpdateUserStatus/'+${seller.id}}" onclick="return confirm('Are you sure want to update user status?')" th:classappend="${seller.userStatus.name()=='UNBLOCKED'?'btn-primary':'btn-danger'}" th:text="${seller.userStatus}" class="btn btn-sm"></a>
+								
+								</td>
+								<td>
+								<!--  <a href="#" class="btn btn-sm btn-success">Edit</a>-->
+								<a th:href="@{'DeleteUser/'+${seller.id}}" onclick="return confirm('Are you sure want to delete?')" class="btn btn-sm btn-danger">Delete</a>
+								
+								</td>
+								
+								</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

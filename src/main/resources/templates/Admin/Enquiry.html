@@ -1,0 +1,60 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+<body>
+<main>
+<style>
+	#theme-color
+ 	{
+ 	background-color:#0b8dc9;
+ 	}
+	</style>
+<div class="row">
+			<div class="col-sm-12">
+				<div class="card shadow">
+					<div class="card-header" id="theme-color">
+						<h4 class="text-center m-0 text-light">Manage Enquiries</h4>
+					</div>
+					<div class="card-body">
+						<div class="table-responsive">
+							<table class="table table-bordered">
+								<thead>
+									<tr>
+                                        <th>Sr No.</th>
+                                        <th>Name</th>
+                                        <th>Phone Number</th>
+                                        <th>Email</th>
+                                        <th>Enquiry Title</th>
+                                        <th>Message</th>                                      
+                                        <th>Enquiry Date</th>
+                                        <th>Action</th>
+									</tr>
+								</thead>
+								<tbody>
+								<tr th:each="enquiries,srno:${recentEnquiries}">
+								<td th:text="${srno.index+1}"></td>
+								
+								<td th:text="${enquiries.name}"></td>
+								<td th:text="${enquiries.contactNo}"></td>
+								<td th:text="${enquiries.email}"></td>
+								 <td th:text="${enquiries.title}"></td>
+								<td th:text="${enquiries.message}"></td>
+								
+								<td th:text="${#temporals.format(enquiries.enquiryDate, 'dd-MM-yyyy hh:mm a')}"></td>
+								
+							 <td>
+							 
+								<!--  <a href="#" class="btn btn-sm btn-success">Reply</a>-->
+								<a th:href="@{'enquiryDelete/'+${enquiries.id}}" onclick="return confirm('Are you sure want to delete?')" class="btn btn-sm btn-danger">Delete</a>
+								
+								</td>
+								
+								</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+</main>
+</body>
+</html>

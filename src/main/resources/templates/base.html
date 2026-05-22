@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" th:fragment="layout(content)">
+
+<head>
+<meta charset="UTF-8">
+<title>TechBazaar</title>
+
+<!-- Bootstrap CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<!-- Font Awesome -->
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/css/splide.min.css">
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+	<!-- ===== Top Small Bar ===== -->
+	<div class="top-bar">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-sm-6">
+					<p class="mb-0">Welcome to worldwide TechBazaar!</p>
+				</div>
+				<div class="col-sm-6 text-end">
+					<span><i class="fa-solid fa-location-dot nav1"></i> Deliver
+						to 226021</span> <span class="ms-3"><i
+						class="fa-solid fa-truck nav1"></i> Track your order</span> <span
+						class="ms-3"><i class="fa-solid fa-tag nav1"></i> All
+						Offers</span>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ===== Main Navbar ===== -->
+	<nav class="navbar main-navbar">
+		<div class="container">
+			<div class="row w-100 align-items-center">
+
+				<!-- Menu Icon -->
+				<div class="col-sm-1">
+					<i class="fa-solid fa-bars menu-icon" data-bs-toggle="offcanvas"
+						data-bs-target="#megaOffcanvas"></i>
+				</div>
+
+				<!-- Logo -->
+				<div class="col-sm-2 ">
+					<!--  <img alt="" src="/images/techbazaar2logo.png" class="img-fluid">-->
+					<h4 class="logo">
+						Tech<span>Bazaar</span>
+					</h4>
+				</div>
+
+				<!-- Search Bar -->
+				<div class="col-sm-6">
+					<div class="search-box">
+						<i class="fa-solid fa-magnifying-glass"></i> <input type="text"
+							placeholder="Search gadgets, more...">
+					</div>
+				</div>
+
+				<!-- Right Icons -->
+				<div class="col-sm-3 text-end">
+
+					<!-- Profile -->
+					<!--  <a th:if="${session.loggedInUser != null}" href="/#"
+						class="nav-icon ms-3 text-decoration-none"> <i
+						class="fa-solid fa-user-circle nav1"></i> Profile-->
+
+					<div class="nav-item dropdown ms-3">
+						<a th:if="${session.loggedInUser==null}" href="/Login"
+							class="nav-icon text-decoration-none"> <i
+							class="fa-regular fa-user nav1"></i>Sign In
+						</a> <a th:if="${session.loggedInUser != null}"
+							class="nav-icon text-decoration-none dropdown-toggle" href="#"
+							id="profileDropdown" role="button" data-bs-toggle="dropdown"
+							aria-expanded="false"> <i
+							class="fa-solid fa-user-circle nav1"></i> Profile
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end"
+							aria-labelledby="profileDropdown">
+							<li><a class="dropdown-item" href="/User/Profile"> <i
+									class="fa-solid fa-user nav1"></i> Edit Profile
+							</a></li>
+
+							<li><a class="dropdown-item" href="/User/ManageAddress">
+									<i class="fa-solid fa-location-dot nav1"></i> Manage Address
+							</a></li>
+							<li><a class="dropdown-item" href="/User/ChangePassword">
+									<i class="fa-solid fa-key nav1"></i> Change Password
+							</a></li>
+							<li><hr class="dropdown-divider"></li>
+							<li><a class="dropdown-item text-danger" href="/User/logout">
+									<i class="fa-solid fa-sign-out-alt"></i> Logout
+							</a></li>
+						</ul>
+						<!--  <a href="#"  class="nav-icon ms-3 text-decoration-none"> <i
+							class="fa-solid fa-cart-shopping  nav1"></i> Cart
+						</a>-->
+						<a href="/ViewCart"
+							class="nav-icon ms-3 text-decoration-none position-relative">
+							<i class="fa-solid fa-cart-shopping nav1"></i> Cart <span
+							class="position-absolute top-0  translate-middle badge rounded-pill bg-danger"
+							th:text="
+							${cartItemCount}" id="cartItemCount"> 3
+						</span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</nav>
+	<div class="offcanvas offcanvas-start" tabindex="-1" id="megaOffcanvas">
+		<div class="offcanvas-header">
+			<h5 class="offcanvas-title fs-2 fw-bold">
+				Tech<span>Bazaar</span>
+			</h5>
+			<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+		</div>
+
+		<div class="offcanvas-body">
+			<ul class="list-unstyled menu text-center">
+				<li class="mb-3"><a href="/" class="off-link"><i
+						class="fa-solid fa-house"></i> HOME</a></li>
+				<li class="mb-3"><a href="/Order" class="off-link"><i
+						class="fa-solid fa-box"></i> ORDERS</a></li>
+				<li class="mb-3"><a href="/Product" class="off-link"><i
+						class="fa-solid fa-tags"></i> PRODUCTS</a></li>
+				<li class="mb-3"><a href="/Service" class="off-link"><i
+						class="fa-solid fa-screwdriver-wrench"></i> SERVICES</a></li>
+				<li class="mb-3"><a href="/AboutUs" class="off-link"><i
+						class="fa-solid fa-circle-info"></i> ABOUT US </a></li>
+				<li class="mb-3"><a href="/ContactUs" class="off-link"><i
+						class="fa-solid fa-phone"></i> CONTACT US</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<!-- main content from other pages -->
+	<div class="main" th:replace="${content}"></div>
+
+
+	<!-- footer start -->
+	<footer class="techbazaar-footer text-white pt-5">
+		<div class="container">
+			<div class="row gy-4">
+
+				<!-- Left -->
+				<div class="col-md-4">
+					<h3 class="fw-bold fs-2">TechBazaar</h3>
+
+					<h6 class="mt-4">Contact Us</h6>
+					<p class="mb-1">Whats App</p>
+					<p class="small">+1 202-918-2132</p>
+
+					<p class="mb-1 mt-3">Call Us</p>
+					<p class="small">+1 202-918-2132</p>
+
+					<h6 class="mt-4">Download App</h6>
+					<div class="d-flex gap-2 mt-2">
+						<img
+							src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+							height="40"> <img
+							src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+							height="40">
+					</div>
+				</div>
+
+				<!-- Middle -->
+				<div class="col-md-4">
+					<h6 class="fw-semibold border-bottom pb-2 d-inline-block">
+						Most Popular Categories</h6>
+					<ul class="list-unstyled mt-3 footer-list">
+						<li>Staples</li>
+						<li>Beverages</li>
+						<li>Personal Care</li>
+						<li>Home Care</li>
+						<li>Baby Care</li>
+						<li>Vegetables & Fruits</li>
+						<li>Snacks & Foods</li>
+						<li>Dairy & Bakery</li>
+					</ul>
+				</div>
+
+				<!-- Right -->
+				<div class="col-md-4">
+					<h6 class="fw-semibold border-bottom pb-2 d-inline-block">
+						Customer Services</h6>
+					<ul class="list-unstyled mt-3 footer-list">
+						<li>About Us</li>
+						<li>Terms & Conditions</li>
+						<li>FAQ</li>
+						<li>Privacy Policy</li>
+						<li>E-waste Policy</li>
+						<li>Cancellation & Return Policy</li>
+					</ul>
+				</div>
+
+			</div>
+
+			<hr class="footer-line mt-4">
+
+			<p class="text-center small pb-3 mb-0">© 2022 All rights
+				reserved. TechBazaar Ltd.</p>
+		</div>
+	</footer>
+	<!-- footer end -->
+
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+	<script>
+    const slides = [
+        {
+            subtitle: "Best Deal Online on smart watches",
+            title: "SMART WEARABLE.",
+            offer: "UP to 80% OFF",
+            image: "/images/watcht.webp"
+        },
+        {
+            subtitle: "Latest Audio Devices Collection",
+            title: "HEADPHONES.",
+            offer: "UP to 60% OFF",
+            image: "/images/headphone-removebg-preview.png"
+        },
+        {
+            subtitle: "Laptop Collection",
+            title: "LAPTOPS.",
+            offer: "UP to 40% OFF",
+            image: "/images/laptop-removebg-preview.png"
+        }
+    ];
+
+    let currentSlide = 0;
+
+    function loadSlide(index) {
+        document.getElementById("slideSubtitle").innerText = slides[index].subtitle;
+        document.getElementById("slideTitle").innerText = slides[index].title;
+        document.getElementById("slideOffer").innerText = slides[index].offer;
+        document.getElementById("slideImage").src = slides[index].image;
+
+        // dots
+        const dots = document.getElementById("sliderDots");
+        dots.innerHTML = "";
+
+        slides.forEach((_, i) => {
+            const span = document.createElement("span");
+            if (i === index) span.classList.add("active");
+            dots.appendChild(span);
+        });
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        loadSlide(currentSlide);
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        loadSlide(currentSlide);
+    }
+
+    // first load
+    loadSlide(currentSlide);
+</script>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/js/splide.min.js"></script>
+	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+	<script>
+        AOS.init();
+    </script>
+
+	<!-- INIT JS -->
+	<script>
+var splide = new Splide('.splide', {
+  type   : 'loop',
+  perPage: 3,
+  perMove: 1,
+  gap    : '20px',
+  autoplay: true,
+  interval: 2000,
+});
+
+splide.mount();
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script type="text/javascript" src="/js/main.js"></script>
+
+</body>
+
+</html>

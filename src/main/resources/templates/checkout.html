@@ -1,0 +1,359 @@
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+	<main>
+		<style>
+.card-title-link {
+	text-decoration: none;
+	color: black;
+	font-size: 18px;
+	text-transform: capitalize;
+}
+
+.card-title-link:hover {
+	color: #0b8dc9;
+	transition: 0.3s;
+}
+
+.link-hover {
+	color: black;
+}
+
+.link-hover:hover {
+	color: blue;
+	transition: 0.3s;
+	cursor: pointer;
+}
+
+.price-card-items {
+	display: flex;
+	justify-content: space-between;
+}
+
+#MainItemCard {
+	max-height: 66vh;
+	overflow-y: scroll;
+}
+
+#MainItemCard::-webkit-scrollbar {
+	width: 0;
+}
+
+.ch {
+	background-color: #0b8dc9;
+	color: white;
+	border-radius: 5px !important;
+}
+
+.ch:hover {
+	background-color: #0b8dc6;
+}
+</style>
+		<div class="container-fluid">
+			<div class="row pb-5">
+				<div class="col-sm-11 mx-auto ">
+					<div class="row mt-3">
+						<div class="col-md-8">
+							<div class="card rounded-1 shadow p-2">
+								<div class="row p-1">
+									<div class="col-sm-8 pt-2"
+										th:if="${session.loggedInUser==null or address==null}">
+										<p class="pt-1 m-0 ">Select Address from saved Addresses</p>
+									</div>
+									<div class="col-sm-8" th:if="${session.loggedInUser!=null && address!=null}">
+										<p class="m-0" style="font-size: 14px;">
+											Deliver to: <b
+												th:text="${address.name + ','+address.pincode}">Anushka
+												Singh, 221717</b> <span
+												class="badge text-bg-secondary rounded-1 bg-opacity-25 fw-normal text-muted p-2 mx-2"
+												style="font-size: 11px;" th:text="${address.addressType}">WORK</span>
+										</p>
+										<p class="m-0 text-muted" style="font-size: 14px;">
+											<span th:text="${address.address}">Jankipuram Sector
+												j, 3/108 Gudamba Thana</span>
+										</p>
+
+									</div>
+									<div class="col-sm-4 text-end pt-2 ">
+										<a href="#" class="btn rounded-0 ch" data-bs-toggle="modal"
+											data-bs-target="#addressModal"><i class="fa-solid fa-pen"></i>
+											Change</a>
+									</div>
+								</div>
+							</div>
+
+							<!-- Item card -->
+							<!-- Items from cart -->
+							<div class="card rounded-0 mt-2" id="MainItemCard"
+								th:if="${cartItems!=null}">
+								<div class="row m-0 cart-row"
+									style="border-bottom: 1px solid #0000002d;"
+									th:each="item : ${cartItems}" th:attr="data-id=${item.id}">
+									<div class=" col-md-2 text-center p-3">
+										<img
+											th:src="@{'/ProductImages/'+${item.product.productImages[0]}}"
+											alt="image not found" class="p-2" width="130px"
+											height="120px">
+										<div class="d-flex p-2">
+											<button class=" border border-secondary rounded-circle px-2"
+												onclick="updateQuantity(this, -1)"
+												style="width: 30px; height: 28px; font-size: 13px;">
+												<i class="fa-solid fa-minus"></i>
+											</button>
+											<div
+												class="border border-secondary text-center px-3 mx-2 qty"
+												th:text="${item.quantity}">4</div>
+											<button class=" border border-secondary rounded-circle px-2"
+												onclick="updateQuantity(this, 1)"
+												style="width: 30px; height: 28px; font-size: 13px;">
+												<i class="fa-solid fa-plus"></i>
+											</button>
+										</div>
+									</div>
+									<div class="col-md-6 p-3 px-lg-5">
+										<a href="#" class="card-title-link"
+											th:text="${item.product.productName}">anushka singh</a><br />
+										<span class="text-muted">Brands Name : <span
+											th:text="${item.product.brandName}">ABCD</span>, <span
+											th:text="${item.product.category.categoryName}">Category
+												Name</span></span><br />
+										<p class="text-muted pt-1 mb-1">
+											Seller : <span th:text="${item.product.seller?.name}">Sonal
+												Gupta</span>
+										</p>
+										<p>
+											<del class="text-muted">
+												₹ <span th:text="${item.product.pricePerUnit*item.quantity}"
+													class="updated-unit-price"></span>
+											</del>
+											<span class="fs-5 fw-bold">₹<span
+												th:text="${item.product.finalPrice*item.quantity}"
+												class="updated-final-price"></span></span><span
+												class="text-success fw-bold ms-2"
+												th:text="${item.product.discount+'% Off'}">80% off </span> <i
+												class="fa-solid fa-exclamation bg-success rounded-circle text-white p-1 ps-2"
+												style="font-size: 9px; width: 16px; height: 16px;"></i> <input
+												type="hidden" th:value="${item.product.pricePerUnit}"
+												class="price-per-unit"> <input type="hidden"
+												th:value="${item.product.finalPrice}" class="final-price">
+										</p>
+									</div>
+									<div class="col-md-4 pt-3">
+										<i class="fa-solid fa-truck"></i> Delivery by <span
+											th:text="${#temporals.format(T(java.time.LocalDate).now().plusDays(item.product.maxDeliveryDays),'EEE MMM dd')}">Fri
+											Feb 10</span>
+										<p>
+											Delivery Fee: <span th:text="${item.product.shippingType}"></span>
+										</p>
+									</div>
+								</div>
+							</div>
+
+							<!-- Items from Buy Now Product -->
+							<div class="card rounded-0 mt-2" id="MainItemCard"
+								th:if="${isBuyNow}">
+								<div class="row m-0" style="border-bottom: 1px solid #0000002d;">
+									<div class=" col-md-2 text-center p-3">
+										<img
+											th:src="@{'/ProductImages/'+${buyNowProduct.productImages[0]}}"
+											alt="image not found" class="p-2" width="130px"
+											height="120px">
+										<div class="d-flex p-2">
+											<button class=" border border-secondary rounded-circle px-2"
+												onclick="updateBuyNowQuantity(-1)"
+												style="width: 30px; height: 28px; font-size: 13px;">
+												<i class="fa-solid fa-minus"></i>
+											</button>
+											<div
+												class="border border-secondary text-center px-3 mx-2 qty"
+												th:text="${quantity}" id="buyNowQuantity">4</div>
+											<button class=" border border-secondary rounded-circle px-2"
+												onclick="updateBuyNowQuantity(1)"
+												style="width: 30px; height: 28px; font-size: 13px;">
+												<input type="hidden"
+													th:value="${buyNowProduct.pricePerUnit}"
+													id="price-per-unit"> <input type="hidden"
+													th:value="${buyNowProduct.finalPrice}" id="final-price">
+												<i class="fa-solid fa-plus"></i>
+											</button>
+										</div>
+									</div>
+									<!-- Info -->
+									<div class="col-md-6 p-3 px-lg-5">
+										<a href="#" class="card-title-link"
+											th:text="${buyNowProduct.productName}">anushka singh</a><br />
+										<span class="text-muted">Brands Name : <span
+											th:text="${buyNowProduct.brandName}">ABCD</span>, <span
+											th:text="${buyNowProduct.category.categoryName}">Category
+												Name</span></span><br />
+										<p class="text-muted pt-1 mb-1">
+											Seller : <span th:text="${buyNowProduct.seller?.name}">
+												</span>
+										</p>
+										<p>
+											<del class="text-muted">
+												₹ <span th:text="${buyNowProduct.pricePerUnit*quantity}"
+													id="updated-unit-price"></span>
+											</del>
+											<span class="fs-5 fw-bold">₹<span
+												th:text="${buyNowProduct.finalPrice*quantity}"
+												id="updated-final-price"></span></span> <span
+												class="text-success fw-bold ms-2"
+												th:text="${buyNowProduct.discount+'% Off'}">80% off </span>
+											<i
+												class="fa-solid fa-exclamation bg-success rounded-circle text-white p-1 ps-2"
+												style="font-size: 9px; width: 16px; height: 16px;"></i>
+										</p>
+									</div>
+									<div class="col-md-4 pt-3">
+										<i class="fa-solid fa-truck"></i> Delivery by <span
+											th:text="${#temporals.format(T(java.time.LocalDate).now().plusDays(buyNowProduct.maxDeliveryDays),'EEE MMM dd')}">Fri
+											Feb 10</span>
+										<p>
+											Delivery Fee: <span th:text="${buyNowProduct.shippingType}"></span>
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+
+						<div class="col-md-4">
+							<div class="card rounded-0 shadow">
+								<div class="card-header border border-0 bg-white">
+									<h5 class="m-0">Price Details</h5>
+								</div>
+								<div class="card-body">
+									<div
+										class="card bg-secondary bg-opacity-10 border border-0 p-3">
+										<p class="price-card-items">
+											<span style="border-bottom: 1px dashed">Total MRP</span> <span
+												id="totalPrice" th:text="${'₹'+totalPrice}"></span>
+										</p>
+										<span>Discount</span>
+										<p class="text-muted price-card-items m-0">
+											<span>Discount on MRP</span> <span class="text-success"
+												id="discount" th:text="${'-₹'+(totalPrice-finalPrice)}">-₹1,000</span>
+										</p>
+										<p class="text-muted price-card-items m-0">
+											<span>Coupons Applied (0)</span> <span class="text-success">0.0</span>
+										</p>
+										<p class="text-muted price-card-items m-0">
+											<span>Delivery Charge (0)</span><span>₹ <span
+												class="text-success" th:text="${shippingCharge}"
+												id="shippingCharge">0.0</span></span>
+										</p>
+										<hr />
+										<p class="fw-bold price-card-items ">
+											<span>Total Amount to Pay</span> <span id="finalPrice"
+												th:text="${'₹'+(finalPrice+shippingCharge)}">₹3,000</span>
+										</p>
+									</div>
+									<form id="orderForm">
+										<h5 class="fw-bold mt-3">Payment Mode</h5>
+										<input type="hidden" th:if="${isBuyNow}"
+											th:value="${buyNowProduct.id}" name="productId" required>
+										<input type="hidden" th:if="${isBuyNow}"
+											th:value="${quantity}" name="qty" id="qty" required>
+										<span class="me-4" th:if="${cod}"><input type="radio"
+											id="cod" value="COD" name="paymentMethod"> <label
+											for="cod"> Cash On Delivery</label></span> <span
+											th:if="${cod!= true}" class="text-danger">Cod not
+											available <br>
+										</span> <input type="radio" id="online" value="ONLINE"
+											name="paymentMethod"> <label for="online">
+											Online Payment</label>
+										<button type="button"
+											onclick="placeOrder()" class="btn place-order-btn w-100 mt-4 rounded-0 bg-warning">Place
+											Order</button>
+
+									</form>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+
+
+		<!-- Modal -->
+		<div class="modal fade" id="addressModal" tabindex="-1"
+			aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h1 class="modal-title fs-5" id="exampleModalLabel">Select
+							Delivery Address</h1>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"
+							aria-label="Close"></button>
+					</div>
+					<div class="modal-body px-4"
+						th:if="${session.loggedInUser == null}">
+						<div class="row border-bottom">
+							<div class="col-md-2">
+								<img src="assets/img/address.webp" alt="Image not found">
+							</div>
+							<div class="col-md-10">Log in to view saved addresses</div>
+						</div>
+
+						<div class="row pt-4">
+							<div class="col-md-10">
+								<b>Use Pincode to Check delivery info</b> <input type="text"
+									placeholder="Enter pincode" class="p-2"
+									style="border: 0; border-bottom: 2px solid gray; width: 100%; outline: 0;">
+							</div>
+							<div class="col-md-2 d-flex align-items-end">
+								<button class="btn btn-secondary btn-sm disabled">Submit</button>
+							</div>
+							<div class="col-md-12">
+								<img alt="image not found" src="assets/img/location.webp">
+								<a href="#" class="text-decoration-none fw-bold"
+									style="margin-left: -70px;"> Use my Current Location</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="modal-body px-0" th:if="${session.loggedInUser!=null}">
+						<form action="/ChangeAddress" method="post">
+							<div class="row ms-0"
+								style="max-height: 200px; overflow-y: scroll; width: 100%;">
+								<table class="table table-hover">
+									<tr th:each="add : ${addresses}">
+										<td class="d-flex align-items-start"><input type="radio"
+											name="addressId" th:checked="${add.active}" class="mt-2"
+											th:id="'addressId_'+${add.id}" th:value="${add.id}">
+											<div class="ms-3">
+												<label th:for="'addressId_'+${add.id}"> <b
+													th:text="${add.name + ',' +add.pincode}"
+													style="font-size: 14px;"></b> <span
+													class="badge bg-secondary bg-opacity-25 text-muted ms-1"
+													th:text="${add.addressType}"></span>
+													<p th:text="${add.address}" class="text-muted"
+														style="font-size: 14px;"></p>
+												</label>
+											</div></td>
+									</tr>
+								</table>
+							</div>
+							<div class="row p-3">
+								<b>Save this address Or Add new Address</b>
+								<div class="d-flex justify-content-between pt-3 px-4">
+									<a href="/User/ManageAddress"
+										class="text-decoration-none fw-bold ">+ Add new Address</a>
+									<button type="submit" class="btn btn-primary btn-sm" th:if="${address!=null}">Save
+										Address</button>
+								</div>
+							</div>
+						</form>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

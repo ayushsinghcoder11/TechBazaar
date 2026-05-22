@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login With Validation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+	<style>
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+		font-family: Arial, sans-serif;
+	}
+
+	body {
+		min-height: 100vh;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background: linear-gradient(135deg, #ffffff, #f8f8f8);
+	}
+
+	.login-box {
+		background: #ffffff;
+		padding: 35px 30px;
+		width: 350px;
+		border-radius: 12px;
+		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+		border-top: 4px solid #d4af37;
+	}
+
+	.login-box h2 {
+		text-align: center;
+		margin-bottom: 25px;
+		color: #d4af37;
+	}
+
+	.input-group {
+		margin-bottom: 15px;
+	}
+
+	.input-group label {
+		display: block;
+		margin-bottom: 6px;
+		color: #333;
+		font-size: 14px;
+	}
+
+	.input-group input {
+		width: 100%;
+		padding: 10px;
+		border: 1px solid #ddd;
+		border-radius: 5px;
+		outline: none;
+		background: #fff;
+	}
+
+	.input-group input:focus {
+		border-color: #d4af37;
+		box-shadow: 0 0 5px rgba(212, 175, 55, 0.4);
+	}
+
+	.error {
+		color: red;
+		font-size: 12px;
+		margin-top: 4px;
+	}
+
+	.forgot {
+		text-align: right;
+		margin-bottom: 15px;
+	}
+
+	.forgot a {
+		text-decoration: none;
+		font-size: 13px;
+		color: #d4af37;
+	}
+
+	.login-btn {
+		width: 100%;
+		padding: 10px;
+		background: linear-gradient(90deg, #d4af37, #ffd700);
+		color: #fff;
+		border: none;
+		border-radius: 5px;
+		font-size: 16px;
+		cursor: pointer;
+		font-weight: bold;
+	}
+
+	.login-btn:hover {
+		background: linear-gradient(90deg, #ffd700, #d4af37);
+	}
+
+	.signup {
+		text-align: center;
+		margin-top: 20px;
+		font-size: 14px;
+	}
+	
+	.signup a {
+		color: #d4af37;
+		text-decoration: none;
+		font-weight: bold;
+	}
+	.signup a:hover {
+		text-decoration: underline;
+	}
+	.text-color {
+		color: #d4af37;
+		font-size: 14px;
+		font-weight: 700;
+	}
+	
+	</style>
+</head>
+<body>
+
+	<div class="login-box">
+		<h2 class="fw-bold">Login</h2>
+
+		<form th:object="${dto}" onsubmit="return validateLogin()"
+			action="/Login" method="post">
+
+			<div class="input-group">
+				<label>User ID</label> <input th:field="${dto.email}" type="email"
+					id="userid" placeholder="Enter User Email">
+				<div class="error" id="userError"></div>
+			</div>
+
+			<div class="input-group">
+				<label>Password</label> <input th:field="${dto.password}"
+					type="password" id="password" placeholder="Enter Password">
+				<div class="error" id="passError"></div>
+			</div>
+
+			<div class="forgot">
+				<a href="#">Forgot Password?</a>
+			</div>
+
+			<button type="submit" class="login-btn">Login</button>
+
+			<div class="signup">
+				Don’t have an account? <br/><a href="/Register">Register as Buyer</a> OR
+				<a href="/SellerRegister">Register as Seller</a>
+			</div>
+
+			<a href="/" class="back-home text-decoration-none ms-5 ps-5 text-color">
+    <i class="fa-solid fa-arrow-left me-2"></i> Back to Home
+</a>
+
+
+		</form>
+	</div>
+
+
+	<script>
+		function validateLogin() {
+			let userId = document.getElementById("userid").value.trim();
+			let password = document.getElementById("password").value.trim();
+
+			let isValid = true;
+
+			document.getElementById("userError").innerHTML = "";
+			document.getElementById("passError").innerHTML = "";
+
+			if (userId === "") {
+				document.getElementById("userError").innerHTML = "User ID is required";
+				isValid = false;
+			}
+
+			if (password === "") {
+				document.getElementById("passError").innerHTML = "Password is required";
+				isValid = false;
+			} else if (password.length < 3) {
+				document.getElementById("passError").innerHTML = "Password must be at least 3 characters";
+				isValid = false;
+			}
+
+			return isValid;
+		}
+	</script>
+	<script>
+		var msg = "[[${msg}]]";
+		if (msg != "") {
+			alert(msg);
+		}
+	</script>
+</body>
+</html>

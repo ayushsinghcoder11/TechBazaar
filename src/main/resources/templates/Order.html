@@ -1,0 +1,113 @@
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+	<main>
+		<!-- CSS -->
+		<style>
+.order-card {
+	border-radius: 12px;
+	transition: 0.3s ease;
+	cursor: pointer;
+}
+
+.order-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.order-img {
+	height: 120px;
+	object-fit: contain;
+}
+
+.status-badge {
+	display: inline-block;
+	background: #e9ecef;
+	padding: 8px 10px;
+	border-radius: 20px;
+	font-weight: 500;
+	font-size: 12px;
+}
+.badge-placed    { background: #e3f2fd; color: #1565c0; }
+  .badge-confirmed { background: #e8f5e9; color: #2e7d32; }
+  .badge-processing{ background: #fff8e1; color: #f57f17; }
+  .badge-dispatched{ background: #fff3e0; color: #e65100; }
+  .badge-shipped   { background: #e8eaf6; color: #283593; }
+  .badge-out       { background: #f3e5f5; color: #6a1b9a; }
+  .badge-delivered { background: #e8f5e9; color: #1b5e20; }
+  .badge-cancelled { background: #ffebee; color: #b71c1c; }
+  .badge-return    { background: #fce4ec; color: #880e4f; }
+
+</style>
+
+		<div class="container my-4">
+
+			<!-- Heading -->
+			<div class="mb-4">
+				<h4 class="fw-bold">My Orders</h4>
+				<p class="text-muted">Track Your Order History From Here....</p>
+			</div>
+
+			<!-- Orders Loop -->
+			<div class="card order-card shadow-sm mb-3 p-3"
+				th:each="order : ${orders}">
+
+				<!-- Full Card Clickable -->
+				<a th:href="@{'/'+${order.product.productName}+'/details/' + ${order.id}}"
+					class="text-decoration-none text-dark d-block">
+					<div class="row align-items-center">
+
+						<!-- Product Image -->
+						<div class="col-md-2 text-center">
+							<img
+								th:src="@{'/ProductImages/'+${order.product.productImages[0]}}"
+								class="img-fluid order-img" alt="Image not found">
+						</div>
+
+						<!-- Product Details -->
+						<div class="col-md-7">
+
+							<h5 class="fw-semibold mb-1 text-color"
+								th:text="${order.product.productName}">Product Title</h5>
+
+							<span class="text-muted small"
+								th:text="${#strings.abbreviate(order.product.productDescription,200)}">
+								Product Description </span><br /> Order No: <span
+								th:text="${order.orderNumber}" class="text-muted small"></span><br />
+							Qty: <span th:text="${order.quantity}" class="text-muted small"></span><br />
+							<span>Shipping Type: <b class="text-muted small"
+								th:text="${order.product.shippingType}"></b></span><br /> <span>₹</span><b
+								th:text="${order.product.finalPrice}"></b>
+							<!-- order status -->
+
+						</div>
+
+						<!-- Order Status -->
+						<div class="col-md-3">
+
+							<!--<div class="status-badge" th:text="${order.orderStatus}">
+								Status</div>-->
+		  <span th:if="${order.orderStatus.name()=='PLACED'}"     class="status-badge badge-placed">● Placed</span>
+          <span th:if="${order.orderStatus.name()=='CONFIRMED'}"  class="status-badge badge-confirmed">● Confirmed</span>
+          <span th:if="${order.orderStatus.name()=='PROCESSING'}" class="status-badge badge-processing">● Processing</span>
+          <span th:if="${order.orderStatus.name()=='DISPATCHED'}" class="status-badge badge-dispatched">● Dispatched</span>
+          <span th:if="${order.orderStatus.name()=='SHIPPED'}"    class="status-badge badge-shipped">● Shipped</span>
+          <span th:if="${order.orderStatus.name()=='OUT_FOR_DELIVERY'}" class="status-badge badge-out">● Out For Delivery</span>
+          <span th:if="${order.orderStatus.name()=='DELIVERED'}"  class="status-badge badge-delivered">✓ Delivered</span>
+          <span th:if="${order.orderStatus.name()=='CANCELLED'}"  class="status-badge badge-cancelled">✕ Cancelled</span>
+          <span th:if="${order.orderStatus.name()=='RETURN_REQUESTED'}" class="status-badge badge-return">↩ Return Requested</span>
+          <span th:if="${order.orderStatus.name()=='RETURNED'}"   class="status-badge badge-return">↩ Returned</span>
+							<!-- cancel button -->
+							
+							
+							<!--cancellation not allowed  -->
+							<!--  <div class="text-muted small" th:if="${!order.product.cancellationAllowed}"></div>-->
+							
+
+						</div>
+					</div>
+				</a>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

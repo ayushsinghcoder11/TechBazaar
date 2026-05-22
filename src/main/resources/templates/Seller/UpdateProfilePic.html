@@ -1,0 +1,25 @@
+<html th:replace="~{Seller/Sellerbase::layout(~{::main})}">
+<body>
+	<main>
+		<div class="row">
+			<div class="col-sm-6 mx-auto">
+				<div class="card shadow">
+					<div class="card-header bg-primary">
+						<h5 class="text-center text-white m-0">Update your Proile Pic</h5>
+					</div>
+					<div class="card-body">
+						<div class="text-center p-4">
+							<img class="rounded-circle border border-primary img-fluid w-50 p-1" alt="image not found"
+								th:src="@{${session.loggedInSeller.profilePic!=NULL} ? '/ProfilePic/'+${session.loggedInSeller.profilePic} : '../assets/img/user_img.jpg'}" >
+						</div>
+						<form  method="post" enctype="multipart/form-data" class="d-flex w-50 pt-4 mx-auto">
+						<input type="file" class="form-control border border-primary" name="profilePic">
+						<button type="submit" class="btn btn-primary">Upload Pic</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

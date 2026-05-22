@@ -1,0 +1,131 @@
+
+<html th:replace="~{base::layout(~{::main})}">
+<body class="bg-light">
+	<main>
+
+
+		<!-- Page Header -->
+		<div class="container-fluid py-5 text-white"
+			style="background: #0b8dc9;">
+			<div class="container text-center">
+				<h1 class="fw-bold">Contact Us</h1>
+				<p class="mb-0">We’d love to hear from you</p>
+			</div>
+		</div>
+
+		<!-- Contact Section -->
+		<div class="container my-5">
+			<div class="row g-4">
+
+				<!-- Left Info -->
+				<div class="col-lg-5">
+					<div class="card shadow h-100 border-0">
+						<div class="card-body p-4">
+							<h4 class="fw-bold mb-3">Get in Touch</h4>
+
+							<p class="text-muted">Have questions about products, orders,
+								or sellers? Fill out the enquiry form and our team will contact
+								you shortly.</p>
+
+							<hr>
+
+							<p>
+								<i class="fa-solid fa-location-dot me-2 text-primary"></i>
+								Lucknow, India
+							</p>
+							<p>
+								<i class="fa-solid fa-phone me-2 text-primary"></i> +91
+								9876543210
+							</p>
+							<p>
+								<i class="fa-solid fa-envelope me-2 text-primary"></i>
+								support@techbazaar.com
+							</p>
+
+						</div>
+					</div>
+				</div>
+
+				<!-- Enquiry Form -->
+				<div class="col-lg-7">
+					<div class="card shadow border-0">
+						<div class="card-body p-4">
+
+							<h4 class="fw-bold mb-4 text-center">Send Your Enquiry</h4>
+
+							<form th:action="@{/UserEnquiry}" method="post" th:object="${dto}">
+
+								<div class="row g-3">
+
+									<!-- Name -->
+									<div class="col-md-6">
+										<label class="form-label">Full Name</label>
+										<div class="input-group">
+											<span class="input-group-text"> <i class="fa fa-user"></i>
+											</span> <input type="text" th:field="${dto.name}" class="form-control"
+												placeholder="Your name" required>
+										</div>
+									</div>
+
+									<!-- Contact No -->
+									<div class="col-md-6">
+										<label class="form-label">Contact Number</label>
+										<div class="input-group">
+											<span class="input-group-text"> <i class="fa fa-phone"></i>
+											</span> <input type="text" th:field="${dto.contactNo}" class="form-control"
+												placeholder="Contact number" maxlength="10" required>
+										</div>
+									</div>
+
+									<!-- Email -->
+									<div class="col-md-12">
+										<label class="form-label">Email Address</label>
+										<div class="input-group">
+											<span class="input-group-text"> <i
+												class="fa fa-envelope"></i>
+											</span> <input type="email" th:field="${dto.email}" class="form-control"
+												placeholder="Email address" required>
+										</div>
+									</div>
+
+									<!-- Title -->
+									<div class="col-md-12">
+										<label class="form-label">Enquiry Title</label> <input
+											type="text" th:field="${dto.title}" class="form-control" placeholder="Subject"
+											required>
+									</div>
+
+									<!-- Message -->
+									<div class="col-md-12">
+										<label class="form-label">Message</label>
+										<textarea class="form-control" rows="4" th:field="${dto.message}"
+											placeholder="Write your message..." required></textarea>
+									</div>
+
+									<!-- Button -->
+									<div class="col-12 text-center">
+										<button type="submit"
+											class="btn btn-primary px-5 py-2 rounded-pill">
+											<i class="fa fa-paper-plane me-2"></i> Send Enquiry
+										</button>
+									</div>
+
+								</div>
+
+							</form>
+
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<script>
+		var msg = "[[${msg}]]";
+		if (msg != "") {
+			alert(msg);
+		}
+		</script>
+	</main>
+</body>
+</html>

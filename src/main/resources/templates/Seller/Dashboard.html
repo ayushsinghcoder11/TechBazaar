@@ -1,0 +1,173 @@
+<html th:replace="~{Seller/Sellerbase::layout(~{::main})}">
+<body>
+	<main>
+		<style>
+.dashboard-container {
+	padding: 25px;
+	background: #f4f6f9;
+	min-height: 100vh;
+}
+
+.topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+	background: #fff;
+	padding: 15px 20px;
+	border-radius: 12px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08)
+}
+
+.user {
+	display: flex;
+	align-items: center;
+	gap: 10px
+}
+
+.user img {
+	width: 35px;
+	height: 35px;
+	border-radius: 50%
+}
+.badge-placed    { background: #e3f2fd; color: #1565c0; }
+  .badge-confirmed { background: #e8f5e9; color: #2e7d32; }
+  .badge-processing{ background: #fff8e1; color: #f57f17; }
+  .badge-dispatched{ background: #fff3e0; color: #e65100; }
+  .badge-shipped   { background: #e8eaf6; color: #283593; }
+  .badge-out       { background: #f3e5f5; color: #6a1b9a; }
+  .badge-delivered { background: #e8f5e9; color: #1b5e20; }
+  .badge-cancelled { background: #ffebee; color: #b71c1c; }
+  .badge-return    { background: #fce4ec; color: #880e4f; }
+
+.card-stat {
+	color: #fff;
+	border-radius: 12px;
+	padding: 18px
+}
+
+.green {
+	background: #28a745
+}
+
+.blue {
+	background: #0d6efd
+}
+
+.orange {
+	background: #f0ad4e
+}
+
+.teal {
+	background: #20c997
+}
+
+.stat-box {
+	background: #fff;
+	border-radius: 12px;
+	padding: 20px;
+	text-align: center;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08)
+}
+</style>
+
+		<div class="dashboard-container">
+
+			<!-- Welcome Header -->
+			<div class="topbar">
+				<h4 class="m-0">Welcome, Seller</h4>
+			</div>
+
+			<!-- Revenue Cards -->
+			<div class="row g-3 mb-4">
+				<div class="col-md-3">
+					<div class="card-stat green">Sold Product Revenue
+						<b>₹</b><span th:text="${totalRevenue}"></span><br>
+						
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card-stat blue">Revenue This Month
+						<b>₹</b><span th:text="${monthlyRevenue}"></span><br>
+						
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card-stat orange">In-Stock Revenue
+						<b></b><span th:text="${inStockRevenue}"></span><br>
+						
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card-stat teal">Top Selling Product<br/>
+						<b>-</b><span th:text="${topProduct}"></span><br>
+						
+					</div>
+				</div>
+			</div>
+
+			<!-- Stats Boxes -->
+			<div class="row g-3 mb-4">
+				<div class="col-md-3">
+					<div class="stat-box">
+						<h6>My Products</h6>
+						<h3 class="text-success" th:text="${totalProducts}">1</h3>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="stat-box">
+						<h6>Total Orders</h6>
+						<h3 class="text-primary" th:text="${totalOrders}">0</h3>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="stat-box">
+						<h6>Completed Orders</h6>
+						<h3 class="text-info" th:text="${completedOrders}">0</h3>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="stat-box">
+						<h6>Cancelled Orders</h6>
+						<h3 class="text-danger" th:text="${cancelledOrders}">0</h3>
+					</div>
+				</div>
+			</div>
+
+			<!-- Recent Orders -->
+			<h5 class="mb-3">Recent Orders</h5>
+			<table class="table table-bordered bg-white">
+				<thead class="table-light">
+					<tr>
+						<th>#</th>
+						<th>Product</th>
+						<th>Quantity</th>
+						<th>Buyer</th>
+						<th>Status</th>
+						<th>Date</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="order, iStat : ${recentOrders}">
+						<td th:text="${iStat.index+1}">1</td>
+						<td th:text="${order.product.productName}">Sample Product</td>
+						<td th:text="${order.quantity}">2</td>
+						<td th:text="${order.user.name}">Store A</td>
+						<td><span th:if="${order.orderStatus.name()=='PLACED'}"     class="status-badge badge-placed">● Placed</span>
+          <span th:if="${order.orderStatus.name()=='CONFIRMED'}"  class="status-badge badge-confirmed">● Confirmed</span>
+          <span th:if="${order.orderStatus.name()=='PROCESSING'}" class="status-badge badge-processing">● Processing</span>
+          <span th:if="${order.orderStatus.name()=='DISPATCHED'}" class="status-badge badge-dispatched">● Dispatched</span>
+          <span th:if="${order.orderStatus.name()=='SHIPPED'}"    class="status-badge badge-shipped">● Shipped</span>
+          <span th:if="${order.orderStatus.name()=='OUT_FOR_DELIVERY'}" class="status-badge badge-out">● Out For Delivery</span>
+          <span th:if="${order.orderStatus.name()=='DELIVERED'}"  class="status-badge badge-delivered">✓ Delivered</span>
+          <span th:if="${order.orderStatus.name()=='CANCELLED'}"  class="status-badge badge-cancelled">✕ Cancelled</span>
+          <span th:if="${order.orderStatus.name()=='RETURN_REQUESTED'}" class="status-badge badge-return">↩ Return Requested</span>
+          <span th:if="${order.orderStatus.name()=='RETURNED'}"   class="status-badge badge-return">↩ Returned</span>
+						<td th:text="${#temporals.format(order.orderedAt, 'dd-MM-yyyy hh:mm a')}">19-02-2026</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</main>
+</body>
+</html>

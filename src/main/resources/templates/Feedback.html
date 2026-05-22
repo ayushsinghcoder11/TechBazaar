@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback</title>
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #0b8dc9, #086c9d);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.form-container{
+  background:#ffffff;
+  width:400px;
+  padding:28px;
+  border-radius:16px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+h2{
+  text-align:center;
+  color:#0b8dc9;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+.input-group{
+  margin-bottom:15px;
+}
+
+label{
+  font-size:14px;
+  font-weight:500;
+  color:#333;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  font-size:14px;
+  transition:0.3s;
+}
+
+input:focus, textarea:focus{
+  border-color:#0b8dc9;
+  box-shadow:0 0 8px rgba(11,141,201,0.3);
+  outline:none;
+}
+
+textarea{
+  resize:none;
+  height:85px;
+}
+
+button{
+  width:100%;
+  padding:11px;
+  background:#0b8dc9;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  margin-top:5px;
+}
+
+button:hover{
+  background:#065f88;
+}
+/*Star Rating */
+.star-rating{
+    display:flex;
+    flex-direction:row-reverse;
+    justify-content:center;
+    gap:5px;
+    margin-bottom:20px;
+}
+
+.star-rating input{
+    display:none;
+}
+
+.star-rating label{
+    font-size:30px;
+    color:#ddd;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label{
+    color:#0b8dc9;
+}
+
+/* Textarea */
+textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    resize:none;
+    font-size:14px;
+    outline:none;
+    margin-bottom:15px;
+}
+
+textarea:focus{
+    border-color:#0b8dc9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+  <h2>Write Your Review</h2>
+
+  <form th:action="@{/savefeedback}" method="post" enctype="multipart/form-data" th:object="${dto}" >
+
+  <!-- ⭐ Star Rating -->
+        <div class="star-rating">
+            <input type="radio" th:field="*{rating}" id="5-star"  value="5">
+            <label for="5-star"><i class="fa fa-star"></i></label>
+
+            <input type="radio" th:field="*{rating}" id="4-star"  value="4">
+            <label for="4-star"><i class="fa fa-star"></i></label>
+
+            <input type="radio" th:field="*{rating}" id="3-star"  value="3">
+            <label for="3-star"><i class="fa fa-star"></i></label>
+
+            <input type="radio" th:field="*{rating}" id="2-star"  value="2">
+            <label for="2-star"><i class="fa fa-star"></i></label>
+
+            <input type="radio" th:field="*{rating}" id="1-star"  value="1">
+            <label for="1-star"><i class="fa fa-star"></i></label>
+        </div>
+
+              
+              <input type="hidden" name="orderId" th:value="${orderId}"> 
+
+  <!-- Feedback -->
+  <div class="input-group">
+    <label>Your Feedback</label>
+    <textarea  th:field="*{message}" placeholder="Share your experience..." required></textarea>
+  </div>
+
+  <!-- Image Upload -->
+  <div class="input-group">
+    <label>Upload Image</label>
+    <input type="file" th:field="*{image}" name="image" accept="image/*">
+  </div>
+
+  <button type="submit">Submit Review</button>
+
+</form>
+</div>
+<script>
+var msg="[[${msg}]]";
+if(msg!="")
+	{
+	alert(msg)
+	}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+	<main>
+		<div class="container">
+		<div class="row">
+			<div class="col-md-4 p-3">
+				<img th:src="@{'/ProductImages/'+${product.productImages[0]}}"
+					class="w-100 pt-2" alt="image not found">
+				<div class="d-flex">
+					<button th:onclick="addToCart([[${product.id}]])" th:disabled="${product.status.name()=='OUT_OF_STOCK'}"
+						class="btn btn-outline-dark rounded-0 w-50 p-3 m-1">Add
+						To Cart</button>
+					<button class="btn btn-warning rounded-0 w-50 p-3 m-1" th:onclick = "buyNow([[${product.id}]])" th:disabled="${product.status.name()=='OUT_OF_STOCK'}"><i class="fas fa-bolt"></i>Buy
+						now</button>
+				</div>
+			</div>
+			<div class="col-md-7 p-3">
+				<h4 th:text="${product.productName}" class="pt-4"></h4>
+				<span class="text-muted" th:text="${product.category.categoryName}"></span>
+				<p th:text="${product.productDescription}"></p>
+				<span th:text="${product.discount+'%'}"
+					class="badge text-bg-success mt-4"></span><br />
+				<del th:text="${'₹'+product.pricePerUnit}" class="text-danger">
+
+				</del>
+				<span th:text="${'₹'+product.finalPrice}" class="fw-bold fs-4"></span>
+			</div>
+		</div>
+		
+		
+		</div>
+		<script>
+		      function addToCart(productId)
+		      {
+		    	  fetch('/product/addToCart/'+productId,  {
+		    		  method :  'post'
+		    	  })
+		    	  .then(res => res.json())
+		    	  .then(data =>{
+		    		  alert(data.message);
+		    		  document.getElementById("cartItemCount").innerText=data.count;
+		    	  })
+		    	  .catch (err=>{
+		    		  console.log(err);
+		    	  });
+		    	  
+		      }
+		      
+		      
+		      //but now
+		      function buyNow(productId)
+		      {
+		    	  window.location.href = "/checkout?productId=" + productId ;
+		      }
+		      
+		</script>
+
+
+	</main>
+</body>
+</html>

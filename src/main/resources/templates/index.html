@@ -1,0 +1,356 @@
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+	<main>
+		<!-- ===== Category Menu ===== -->
+		<div class="category-bar">
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-11 category-scroll mx-auto">
+
+						<button class="cat-btn active">Mobiles</button>
+						<button class="cat-btn">Laptops</button>
+						<button class="cat-btn">Tablets</button>
+						<button class="cat-btn">Accessories</button>
+						<button class="cat-btn">Smart Watches</button>
+						<button class="cat-btn">Headphones</button>
+						<button class="cat-btn">Cameras</button>
+						<button class="cat-btn">Gaming</button>
+						<button class="cat-btn">Home Appliances</button>
+						<button class="cat-btn">Speakers</button>
+						<button class="cat-btn">Power Banks</button>
+
+					</div>
+				</div>
+			</div>
+			<hr>
+		</div>
+
+		<!-- header end -->
+
+		<!-- Main content from other pages -->
+		<!-- middle start -->
+		<div class="container my-3">
+			<div class="hero-banner position-relative">
+
+				<!-- LEFT ARROW -->
+				<button class="slider-arrow left" onclick="prevSlide()">
+					<i class="fa-solid fa-chevron-left"></i>
+				</button>
+
+				<!-- RIGHT ARROW -->
+				<button class="slider-arrow right" onclick="nextSlide()">
+					<i class="fa-solid fa-chevron-right"></i>
+				</button>
+
+				<div class="row align-items-center h-100">
+
+					<!-- TEXT CONTENT -->
+					<div class="col-sm-6 hero-text">
+						<p class="small-text" id="slideSubtitle"></p>
+						<h1 id="slideTitle"></h1>
+						<p class="discount" id="slideOffer"></p>
+
+						<!-- DOTS -->
+						<div class="slider-dots" id="sliderDots"></div>
+					</div>
+
+					<!-- IMAGE -->
+					<div class="col-sm-6 text-end">
+						<img id="slideImage" class="hero-img">
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!-- middle end -->
+		<!-- ===== Smartphones Deal Section ===== -->
+		<div class="container my-5">
+
+			<!-- Heading -->
+			<div class="d-flex justify-content-between align-items-center mb-4">
+				<h5 class="deal-title">
+					Grab the best deal on <span>Smartphones</span>
+				</h5>
+				<a href="#" class="view-all">View All ›</a>
+			</div>
+
+			<!-- Product Cards -->
+			<div class="row g-3 ">
+
+				<!-- Card 1 -->
+				<div class="col-sm-2">
+					<div class="product-card shadow">
+						<span class="off-badge">56% OFF</span> <img
+							src="/images/s22ultraa.png" class="product-img">
+						<p class="product-name">Galaxy S22 Ultra</p>
+						<p class="price">
+							₹32999 <span>₹74999</span>
+						</p>
+						<p class="save">Save - ₹32999</p>
+					</div>
+				</div>
+
+				<!-- Card 2 (ACTIVE BORDER) -->
+				<div class="col-sm-2">
+					<div class="product-card shadow">
+						<span class="off-badge">56% OFF</span> <img src="/images/m4.png"
+							class="product-img">
+						<p class="product-name">Realme Narzo (12GB | 256GB)</p>
+						<p class="price">
+							₹21,999 <span>₹27999</span>
+						</p>
+						<p class="save">Save - ₹6000</p>
+					</div>
+				</div>
+
+				<!-- Card 3 -->
+				<div class="col-sm-2">
+					<div class="product-card shadow">
+						<span class="off-badge">56% OFF</span> <img
+							src="/images/iphone1.png" class="product-img">
+						<p class="product-name">Apple iPhone 15 Pro Max (512GB)</p>
+						<p class="price">
+							₹1,54,900 <span>₹1,79,900</span>
+						</p>
+						<p class="save">Save - ₹25000</p>
+					</div>
+				</div>
+
+				<!-- Card 4 -->
+				<div class="col-sm-2">
+					<div class="product-card shadow">
+						<span class="off-badge">56% OFF</span> <img src="/images/sm53.png"
+							class="product-img">
+						<p class="product-name">Galaxy M53 (4GB | 64GB)</p>
+						<p class="price">
+							₹31999 <span>₹40999</span>
+						</p>
+						<p class="save">Save - ₹7000</p>
+					</div>
+				</div>
+
+				<!-- Card 5 -->
+				<div class="col-sm-2">
+					<div class="product-card shadow">
+						<span class="off-badge">56% OFF</span> <img src="/images/sm24.png"
+							class="product-img">
+						<p class="product-name">Galaxy S2r Ultra</p>
+						<p class="price">
+							₹67999 <span>₹85999</span>
+						</p>
+						<p class="save">Save - ₹18000</p>
+					</div>
+				</div>
+				<!-- Card 5 -->
+				<div class="col-sm-2">
+					<div class="product-card shadow">
+						<span class="off-badge">56% OFF</span> <img
+							src="/images/z7pro.png" class="product-img">
+						<p class="product-name">IQOO Z7 Pro</p>
+						<p class="price">
+							₹67999 <span>₹85999</span>
+						</p>
+						<p class="save">Save - ₹18000</p>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+		<!-- ===== Top Categories ===== -->
+		<div class="container my-5">
+
+			<!-- Heading -->
+			<div class="d-flex justify-content-between align-items-center mb-4">
+				<h5 class="cat-title">
+					Shop From <span>Top Categories</span>
+				</h5>
+				<a href="#" class="view-all">View All ›</a>
+			</div>
+
+			<!-- Categories -->
+
+			<div class="row text-center">
+
+				<div class="col-sm">
+					<div class="cat-item">
+						<img src="/images/sm24.png">
+					</div>
+					<p>Mobile</p>
+				</div>
+
+				<div class="col-sm">
+					<div class="cat-item">
+						<img src="/images/tablet7.png">
+					</div>
+					<p>Tablet</p>
+				</div>
+
+				<div class="col-sm">
+					<div class="cat-item">
+						<img src="/images/iron.png">
+					</div>
+					<p>Electronics</p>
+				</div>
+
+				<div class="col-sm">
+					<div class="cat-item">
+						<img src="/images/laptop-removebg-preview.png">
+					</div>
+					<p>Laptops</p>
+				</div>
+
+				<div class="col-sm">
+					<div class="cat-item">
+						<img src="/images/watcht.webp">
+					</div>
+					<p>Watches</p>
+				</div>
+
+				<div class="col-sm">
+					<div class="cat-item">
+						<img src="/images/headphone-removebg-preview.png">
+					</div>
+					<p>Headphones</p>
+				</div>
+
+				<div class="col-sm">
+					<div class="cat-item">
+						<img src="/images/camera.png">
+					</div>
+					<p>Cameras</p>
+				</div>
+
+			</div>
+
+		</div>
+
+		<!-- ===== Top Electronics Brands ===== -->
+		<div class="container my-5">
+
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h5 class="brand-title">
+					Top <span>Electronics Brands</span>
+				</h5>
+				<a href="#" class="view-all">View All ›</a>
+			</div>
+
+			<!-- SCROLL AREA -->
+			<div class="brands-wrap">
+				<div class="brands-scroll">
+
+					<!-- APPLE -->
+					<div class="brand-card dark">
+						<img src="/images/iipphone.png" alt="">
+					</div>
+
+					<!-- REALME -->
+					<div class="brand-card yellow">
+						<img src="/images/realme.png" alt="">
+					</div>
+
+
+					<!-- XIAOMI -->
+					<div class="brand-card peach">
+						<img src="/images/redmi.png" alt="">
+					</div>
+					<div class="brand-card dark">
+						<img src="/images/iipphone.png" alt="">
+					</div>
+					<!-- REALME -->
+					<div class="brand-card yellow">
+						<img src="/images/realme.png" alt="">
+					</div>
+
+
+					<!-- XIAOMI -->
+					<div class="brand-card peach">
+						<img src="/images/redmi.png" alt="">
+					</div>
+				</div>
+			</div>
+
+			<!-- DOTS (scroll indicator) -->
+			<div class="brand-dots text-center mt-3">
+				<span class="dot active"></span> <span class="dot"></span> <span
+					class="dot"></span>
+			</div>
+
+		</div>
+
+
+		<!-- Daily essential -->
+
+		<div class="container my-5">
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h5 class="brand-title">
+					Daily <span>Essentials</span>
+				</h5>
+				<a href="#" class="view-all">View All ›</a>
+			</div>
+			<div class="slider-container">
+				<div class="card product_card shadow">
+					<img src="/images/ear2
+				.png" alt="Image" class="card-img-top">
+					<div class="card-footer"><p>OnePlus Earbuds</p></div>
+
+
+				</div>
+
+				<div class="card product_card shadow">
+					<img src="/images/product3.jpg" alt="Image">
+					<p>Electric Kettle</p>
+				</div>
+
+				<div class="card product_card">
+
+					<img src="/images/product1.jpg" alt="Image">
+					<p>Induction</p>
+				</div>
+
+				<div class="card product_card shadow">
+					<img src="/images/product2.jpg" alt="Image">
+					<p>Mobile Phone</p>
+				</div>
+
+				<div class="card product_card shadow">
+					<img src="/images/watch.png" alt="Image">
+					<p>Smart Watch</p>
+				</div>
+
+				<div class="card product_card">
+					<img src="/images/product1.jpg" alt="Image">
+					<p>Induction</p>
+				</div>
+				<div class="card product_card">
+					<img src="/images/product6.png" alt="Image">
+					<p>Blutooth</p>
+				</div>
+				<div class="card product_card shadow">
+					<img src="/images/product2.jpg" alt="Image">
+					<p>Mobile Phone</p>
+				</div>
+				<div class="card product_card">
+					<img src="/images/ear.png" alt="Image">
+					<p>EarBuds</p>
+				</div>
+				<div class="card product_card shadow">
+					<img src="/images/product2.jpg" alt="Image">
+					<p>Card Four</p>
+				</div>
+				<div class="card product_card shadow border-0">
+					<img src="/images/product4.jpg" alt="Image">
+					<p>Laptop</p>
+				</div>
+			</div>
+
+		</div>
+
+
+
+		<script src="/js/script.js"></script>
+
+
+	</main>
+</body>
+</html>

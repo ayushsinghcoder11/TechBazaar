@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+<body>
+
+	<main>
+		<style>
+
+/* smooth animation */
+.card {
+	transition: all .25s ease;
+	border-radius: 12px;
+}
+
+/* lift effect */
+.card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* icon zoom */
+.card i {
+	transition: .25s;
+}
+
+.card:hover i {
+	transform: scale(1.2);
+}
+
+/* number highlight */
+.card h4 {
+	transition: .25s;
+}
+
+.card:hover h4 {
+	color: #28a745;
+	font-weight: 700;
+}
+
+/* quick action buttons special hover */
+.bg-success:hover {
+	background: #1fa64a !important;
+	transform: scale(1.02);
+}
+
+.bg-primary:hover {
+	background: #0b5ed7 !important;
+	transform: scale(1.02);
+}
+</style>
+
+		<div class="container-fluid">
+
+			<!-- PAGE TITLE -->
+			<div class="row mb-4">
+
+				<div class="col-md-12">
+
+					<h2 style="color: #28a745; font-weight: 600;">
+						<i class="la la-dashboard"></i> Admin Dashboard
+					</h2>
+
+				</div>
+
+			</div>
+
+
+			<!-- TOP COUNT CARDS -->
+			<div class="row text-center">
+
+
+				<!-- SELLERS -->
+				<div class="col-md-2">
+
+					<div class="card shadow-sm">
+
+						<div class="card-body">
+
+							<i class="la la-user text-success" style="font-size: 25px;"></i>
+
+							<h6 class="mt-2 fw-bold">Sellers</h6>
+
+							<h4 th:text="${sellerCount}">2</h4>
+
+						</div>
+
+					</div>
+
+				</div>
+
+
+				<!-- USERS -->
+				<div class="col-md-2">
+
+					<div class="card shadow-sm">
+
+						<div class="card-body">
+
+							<i class="la la-users text-primary" style="font-size: 25px;"></i>
+
+							<h6 class="mt-2 fw-bold">Buyers</h6>
+
+							<h4 th:text="${buyerCount}">5</h4>
+
+						</div>
+
+					</div>
+
+				</div>
+
+
+				<!-- PRODUCTS -->
+				<div class="col-md-2">
+					<div class="card shadow-sm">
+						<div class="card-body">
+							<i class="la la-product-hunt text-warning"
+								style="font-size: 40px;"></i> <i class="la la-cube text-warning"
+								style="font-size: 25px;"></i>
+							<h6 class="mt-2 fw-bold">Products</h6>
+							<h4 th:text="${productCount}">6</h4>
+						</div>
+					</div>
+				</div>
+
+				<!-- ORDERS -->
+				<div class="col-md-2">
+					<div class="card shadow-sm">
+						<div class="card-body">
+							<i class="la la-shopping-cart text-danger"
+								style="font-size: 25px;"></i>
+							<h6 class="mt-2 fw-bold">Orders</h6>
+							<h4 th:text="${orderCount}">5</h4>
+						</div>
+					</div>
+				</div>
+
+				<!-- TOTAL SALES -->
+				<div class="col-md-2">
+					<div class="card shadow-sm border border-primary">
+						<div class="card-body">
+							<i class="la la-money text-primary" style="font-size: 25px;"></i>
+							<h6 class="mt-2">Categories</h6>
+							<h4 th:text="${categoryCount}">6</h4>
+						</div>
+					</div>
+				</div>
+
+				<!-- ENQUIRIES -->
+				<div class="col-md-2">
+					<div class="card shadow-sm">
+						<div class="card-body">
+							<i class="la la-envelope text-info" style="font-size: 25px;"></i>
+							<h6 class="mt-2">Enquiries</h6>
+							<h4 th:text="${enquiryCount}">2</h4>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- ORDER STATUS CARDS -->
+			<div class="row mt-4 text-center">
+				<!-- CANCELLED -->
+				<div class="col-md-4">
+					<div class="card shadow-sm">
+						<div class="card-body">
+							<i class="la la-times-circle text-danger"
+								style="font-size: 25px;"></i>
+							<h6 class="mt-2">Cancelled Orders</h6>
+							<h4 th:text="${cancelledOrders}">2</h4>
+						</div>
+					</div>
+				</div>
+
+				<!-- PENDING -->
+				<div class="col-md-4">
+					<div class="card shadow-sm">
+
+						<div class="card-body">
+
+							<i class="la la-clock-o text-warning" style="font-size: 25px;"></i>
+
+							<h6 class="mt-2">Pending Orders</h6>
+
+							<h4 th:text="${confirmedOrders}">1</h4>
+						</div>
+					</div>
+				</div>
+
+				<!-- DELIVERED -->
+				<div class="col-md-4">
+
+					<div class="card shadow-sm">
+
+						<div class="card-body">
+
+							<i class="la la-check-circle text-success"
+								style="font-size: 25px;"></i>
+
+							<h6 class="mt-2">Delivered Orders</h6>
+
+							<h4 th:text="${deliveredOrders}">2</h4>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- charts + recent activity -->
+			<div class="row g-4">
+
+				<!-- Orders Overview chart -->
+				<div class="col-lg-8">
+					<div class="card shadow-sm border-0 rounded-3">
+						<div class="card-header bg-success text-white fw-bold">
+							<i class="bi bi-bar-chart-fill me-2"></i>Orders Overview
+						</div>
+						<div class="card-body">
+							<canvas id="ordersChart" height="150"></canvas>
+						</div>
+					</div>
+				</div>
+
+				<!-- Recent Enquiries -->
+				<div class="col-lg-4">
+					<div class="card shadow-sm border-0 rounded-3">
+						<div class="card-header bg-info text-white fw-bold">
+							<i class="bi bi-chat-dots-fill me-2"></i> Recent Enquiries
+						</div>
+						<div class="card-body">
+							<ul class="list-group list-group-flush"
+								style="max-height: 300px; overflow-y: auto;">
+								<li class="list-group-item" th:each="enq : ${recentEnquiries}">
+									<strong th:text="${enq.name}">Name</strong> <small
+									class="text-muted d-block"
+									th:text="${#temporals.format(enq.enquiryDate, 'dd MMM yyyy')}">Date</small>
+									<span class="text-truncate d-block" style="max-width: 220px;"
+									th:text="${enq.message}">Message</span>
+								</li>
+							</ul>
+							<div class="text-center mt-2">
+								<a th:href="@{Enquiry}" class="btn btn-outline-success btn-sm">View
+									All</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Chart.js -->
+
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+		<script th:inline="javascript">
+  const ctx = document.getElementById('ordersChart');
+  const orderMonths = [[${orderMonths}]];
+  const orderCounts = [[${orderCounts}]];
+ 
+  new Chart(ctx, {
+	  type:'line',
+	  data: {
+		  labels: orderMonths,
+		  datasets: [{
+			  label: 'Orders',
+			  data: orderCounts,
+			  borderColour: 'green',
+			  backgroundColor: 'rgba(0, 128, 0, 0.1)',
+			  borderWidth: 2,
+			  tension: 0.3,
+			  fill: true,
+			  pointRadius: 5
+			  
+		  }]  
+	  }	  
+  });
+ 
+</script>
+		<!-- hover -->
+		<style>
+           .stat-card {
+	               transition: transform 0.2s, box-shadow 0.2s;
+	               cursor: pointer;
+                      }
+
+           .stat-card:hover {
+	                transform: translateY(-5px);
+	                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+                    }
+         </style>
+	</main>
+</body>
+</html>

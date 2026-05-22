@@ -1,0 +1,63 @@
+<html th:replace="~{Seller/Sellerbase::layout(~{::main})}">
+<body>
+<main>
+<style>
+	#theme-color
+ 	{
+ 	background-color:#0b8dc9;
+ 	}
+	</style>
+<div class="row">
+			<div class="col-sm-12">
+				<div class="card shadow">
+					<div class="card-header" id="theme-color">
+						<h4 class="text-center m-0 text-light">Manage Feedbacks & Review</h4>
+					</div>
+					<div class="card-body">
+						<div class="table-responsive">
+							<table class="table table-bordered">
+								<thead>
+									<tr>
+                                        <th>Sr No.</th>
+                                        <th>Feedback Image</th>
+                                        <th>Message</th>
+                                        <th>Rating</th>
+                                        <th>Seller Name</th>
+                                        <th>Product Name</th>
+                                        <th>Order Id</th>
+                                        <th>Status</th>
+                                        <th>Submit Date</th>
+                                       
+									</tr>
+								</thead>
+								<tbody>
+								<tr th:each="feed,srno:${feedback}">
+								<td th:text="${srno.index+1}"></td>
+								<td class="text-center">
+								 <img alt="image not found" th:src="@{'/feedbackimage/'+${feed.image}}" height="50px; width:50px" class="profile-img" style="cursor:pointer">
+								</td>
+								<td th:text="${feed.message}"></td>
+								<td th:text="${feed.rating}"></td>
+								<td th:text="${feed.product.seller.name}"></td>
+								 <td th:text="${feed.product.productName}"></td>
+								<td th:text="${feed.order.id}"></td>
+								<td th:text="${feed.active}"></td>
+								<td th:text="${#temporals.format(feed.submitAt, 'dd-MM-yyyy hh:mm a')}"></td>
+								
+								
+								<td></td>
+								
+								</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+
+</main>
+</body>
+</html>

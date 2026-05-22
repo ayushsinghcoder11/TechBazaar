@@ -1,0 +1,67 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+<body>
+<main>
+<div class="row">
+ <div class="col-sm-12">
+   <div class="card shadow">
+     <div class="card-header bg-primary" id="theme-color">
+       <h5 class="text-center text-white m-0">Track Order History</h5>
+     </div>
+     <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered">
+         <thead>
+          <tr>
+          <th>Sr.No</th>
+          <th>Order Id</th>
+          <th>Product Name</th>
+          <th>Image</th>
+          <th>Seller</th>
+          <th>Buyer</th>
+          <th>Delivery Address</th>
+          <th>Product Price</th>
+          <th>Quantity</th>
+          <th>Shipping Charge</th>
+          <th>Total Amount</th>
+          <th>Payment Status</th>
+          <th>Payment Method</th>
+          <th>Order Status</th>
+          <th>Order Date</th>
+          
+          </tr>
+         </thead>
+         <tbody>
+            <tr th:each="order,srno : ${orders}">
+            <td th:text="${srno.index+1}" class="text-center"></td>
+            <td th:text="${order.orderNumber}" class="fw-bold text-primary"></td>
+            <td th:text="${order.product.productName}"></td>
+            <td >
+            <img th:src="@{'/ProductImages/'+${order.product.productImages[0]}}" height="50px" width="50px">
+            </td>
+            <td th:text="${order.seller.name + '-' + order.seller.contactNo}"></td>
+            <td th:text="${order.user.name + '-' + order.user.contactNo}"></td>
+            <td th:text="${order.address + ','+order.pincode+','+order.state}"></td>
+            <td>
+            <del th:text="${'₹'+(order.price+ order.discountAmount)}" class="text-danger"></del>|
+            <span th:text="${#numbers.formatInteger((order.discountAmount*100)/(order.price + order.discountAmount),1)+'%'}" class="badge bg-info p-1 text-white" style="font-size:10px !important"></span>|
+            <span th:text="${'₹'+order.price}" class="text-success"></span>
+            
+            </td>
+            <td th:text="${order.quantity+'Pcs.'}" class="text-center"></td>
+            <td th:text="${'₹'+order.product.shippingCharge}" class="text-center"></td>
+            <td th:text="${'₹'+(order.price*order.quantity + order.shippingCharge)}" class="text-center"></td>
+            <td th:text="${order.paymentStatus}"></td>
+            <td th:text="${order.paymentMethod}"></td>
+            <td th:text="${order.orderStatus}"></td>
+            <td th:text="${#temporals.format(order.orderedAt, 'dd-MM-yyyy | hh:mm a')}"></td>
+            </tr>
+         </tbody>
+        </table>
+      </div>
+     </div>
+   </div>
+ </div>
+</div>
+</main>
+</body>
+</html>
